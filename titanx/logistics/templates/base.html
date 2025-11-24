@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TitanX - Fast & Reliable Shipping{% endblock %}</title>
+    <link rel="icon" type="image/x-icon" href="{% static '/logo/l1.png' %}">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+   
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+   
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=El+Messiri:wght@400..700&family=Michroma&family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet"> 
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+    <style>
+
+
+/* Nav Links */
+.navbar-custom .nav-link {
+    color: #f8f9fa !important;
+    font-weight: 500;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+ .nav-link:hover {
+    color: #ffffffff !important;
+    transform: scale(1.1);
+}
+
+ 
+/* White icon in brand */
+.white-icon {
+    color: white;
+    font-size: 1.3rem;
+}
+
+/* Active link highlight */
+.navbar-custom .nav-link.active {
+    color: #00adb5 !important;
+    border-bottom: 2px solid #00adb5;
+}
+
+/* Responsive menu background */
+@media (max-width: 991px) {
+    .navbar-collapse {
+        background-color: #1a1a1a;
+        border-radius: 10px;
+        padding: 10px;
+    }
+}
+        /* Earth Animation Styles */
+        #earth-container {
+            position: relative;
+            width: 300px;
+            height: 300px;  
+            margin: auto;
+        }
+
+        .earth {
+            width: 100%;
+            border-radius: 17%;
+            display: block;
+            z-index: 3;
+        }
+
+        .zigzag-dot {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 14px;
+            height: 14px;
+            background: #e7eef1;
+            border-radius: 50%;
+        }
+        
+        .white-icon {
+            color: white;
+        }
+
+        /* Zigzag Animations */
+        @keyframes zigzag-top {
+            0%   { transform: translate(-50%, -50%) translateX(-120px) translateY(-120px); }
+            25%  { transform: translate(-50%, -50%) translateX(0px)    translateY(-160px); }
+            50%  { transform: translate(-50%, -50%) translateX(120px)  translateY(-120px); }
+            75%  { transform: translate(-50%, -50%) translateX(0px)    translateY(-80px); }
+            100% { transform: translate(-50%, -50%) translateX(-120px) translateY(-120px); }
+        }
+
+        @keyframes zigzag-right {
+            0%   { transform: translate(-50%, -50%) translateX(120px) translateY(-120px); }
+            25%  { transform: translate(-50%, -50%) translateX(160px) translateY(0px); }
+            50%  { transform: translate(-50%, -50%) translateX(120px) translateY(120px); }
+            75%  { transform: translate(-50%, -50%) translateX(80px)  translateY(0px); }
+            100% { transform: translate(-50%, -50%) translateX(120px) translateY(-120px); }
+        }
+
+        @keyframes zigzag-bottom {
+            0%   { transform: translate(-50%, -50%) translateX(120px)  translateY(120px); }
+            25%  { transform: translate(-50%, -50%) translateX(0px)    translateY(160px); }
+            50%  { transform: translate(-50%, -50%) translateX(-120px) translateY(120px); }
+            75%  { transform: translate(-50%, -50%) translateX(0px)    translateY(80px); }
+            100% { transform: translate(-50%, -50%) translateX(120px)  translateY(120px); }
+        }
+
+        @keyframes zigzag-left {
+            0%   { transform: translate(-50%, -50%) translateX(-120px) translateY(120px); }
+            25%  { transform: translate(-50%, -50%) translateX(-160px) translateY(0px); }
+            50%  { transform: translate(-50%, -50%) translateX(-120px) translateY(-120px); }
+            75%  { transform: translate(-50%, -50%) translateX(-80px)  translateY(0px); }
+            100% { transform: translate(-50%, -50%) translateX(-120px) translateY(120px); }
+        }
+
+        /* Assign animations */
+        .zig1 { animation: zigzag-top 5s linear infinite; z-index: -1;}
+        .zig2 { animation: zigzag-right 6s linear infinite; z-index: -2;}
+        .zig3 { animation: zigzag-bottom 7s linear infinite; z-index: -3;}
+        .zig4 { animation: zigzag-left 8s linear infinite; z-index: -4;}
+
+        /* Services Page Specific Styles */
+        .navbar-custom {
+            background-color: #0a0b0c !important;
+        }
+
+        .service-img {
+            border-radius: 12px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            cursor: pointer;
+        }
+
+        .service-img:hover {
+            transform: scale(1.08);
+            box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .rates-table {
+            margin-top: 40px;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .carousel {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 500px;
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .carousel-caption h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .carousel-caption p {
+            font-size: 1rem;
+            max-width: 80%;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .carousel {
+                height: 400px;
+            }
+
+            .carousel-caption h3 {
+                font-size: 1.5rem;
+            }
+
+            .carousel-caption p {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .carousel {
+                height: 300px;
+            }
+
+            .carousel-caption h3 {
+                font-size: 1.2rem;
+            }
+
+            .carousel-caption p {
+                font-size: 0.8rem;
+                max-width: 95%;
+            }
+        }
+
+        
+    #div a:hover{
+        background:white;
+        color:black;
+    }
+
+    
+
+    </style>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+   
+    <!-- Navigation bar-->
+   <nav class="navbar navbar-expand-lg navbar-dark bg-dark" style="max-width: 1351px; margin:0; padding:7px; padding-left:100px  padding-right:100px">
+  <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <i class="fas fa-shipping-fast me-2 white-icon"></i>
+                <img style="width: 200px;" src="{% static 'logo/final_logo.png' %}" alt="TitanX Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="{% url 'services' %}">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'about' %}">About Us</a>
+                    </li>
+                    {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a>
+                    </li>
+                 <li class="nav-item">
+    <form method="post" action="{% url 'logout' %}" class="d-inline">
+        {% csrf_token %}
+        <button type="submit" class="nav-link" style="border: none; background: none; cursor: pointer; display: block; width: 100%; text-align: left; padding: 8px 16px; color:white;">
+            Logout
+        </button>
+    </form>
+</li>
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'login' %}">Login/Sign up</a>
+                    </li>
+                    {% endif %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'contact' %}">Contact Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main >
+        {% if messages %}
+            <div class="container mt-3">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}
+        <!-- Default content will be overridden by child templates -->
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-4" style="background-color: #0a0b0c; color: white;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2025 TitanX Logistics. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-end social-icons">
+                    <a href="#" class="text-white me-2"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-white me-2"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-white me-2"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+   
+    <!-- Custom JS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animation on scroll
+            const animateOnScroll = function() {
+                const elements = document.querySelectorAll('.service-card, .stat-item');
+                
+                elements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.3;
+                    
+                    if(elementPosition < screenPosition) {
+                        element.classList.add('animate__animated');
+                        
+                        if(element.classList.contains('service-card')) {
+                            element.classList.add('animate__fadeInUp');
+                        } else if(element.classList.contains('stat-item')) {
+                            element.classList.add('animate__zoomIn');
+                        }
+                    }
+                });
+            };
+            
+            window.addEventListener('scroll', animateOnScroll);
+            animateOnScroll(); 
+        });
+
+        // Login success message
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            if(params.get('login') === 'success'){
+                alert("🎉 Login successful! Welcome back.");
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        });
+
+        
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

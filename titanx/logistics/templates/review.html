@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Review - TitanX Logistics{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header text-center bg-warning text-dark">
+                <h2>⭐ Add Review</h2>
+                <p class="mb-0">Share your experience for shipment {{ shipment.tracking_id }}</p>
+            </div>
+            <div class="card-body">
+                <!-- Shipment Details -->
+                <div class="card mb-4 border-info">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">📦 Shipment Details</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Tracking ID:</strong> {{ shipment.tracking_id }}</p>
+                                <p><strong>Product:</strong> {{ shipment.product_name }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>From:</strong> {{ shipment.pickup_location }}</p>
+                                <p><strong>To:</strong> {{ shipment.delivery_location }}</p>
+                            </div>
+                        </div>
+                        {% if shipment.driver %}
+                        <p class="mb-0"><strong>Driver:</strong> {{ shipment.driver.name }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Review Form -->
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <!-- Rating -->
+                    <div class="form-group mb-4">
+                        <label class="form-label"><strong>⭐ Rating</strong></label>
+                        <select name="rating" class="form-control form-select" required>
+                            <option value="">Select your rating</option>
+                            <option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
+                            <option value="4">⭐⭐⭐⭐ - Very Good</option>
+                            <option value="3">⭐⭐⭐ - Good</option>
+                            <option value="2">⭐⭐ - Fair</option>
+                            <option value="1">⭐ - Poor</option>
+                        </select>
+                        <small class="form-text text-muted">How would you rate your overall experience?</small>
+                    </div>
+
+                    <!-- Comment -->
+                    <div class="form-group mb-4">
+                        <label class="form-label"><strong>💬 Your Review</strong></label>
+                        <textarea name="comment" class="form-control" rows="5" placeholder="Share your experience with this delivery... 
+• How was the delivery timing?
+• Was the driver professional?
+• Any issues with the package?
+• Overall satisfaction?" required></textarea>
+                        <small class="form-text text-muted">Your feedback helps us improve our services</small>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="fas fa-star me-2"></i>Submit Review
+                        </button>
+                        <a href="{% url 'dashboard' %}" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                        </a>
+                    </div>
+                </form>
+
+                <!-- Review Guidelines -->
+                <div class="mt-4 p-3 bg-light rounded">
+                    <h6><i class="fas fa-info-circle me-2 text-primary"></i>Review Guidelines</h6>
+                    <ul class="small mb-0">
+                        <li>Be honest and specific about your experience</li>
+                        <li>Focus on the delivery service and driver professionalism</li>
+                        <li>Your review will help other customers make informed decisions</li>
+                        <li>Reviews are visible to our team to improve service quality</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.form-select {
+    padding: 0.75rem;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.form-select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+textarea.form-control {
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    resize: vertical;
+}
+
+textarea.form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border: none;
+    padding: 0.75rem 2rem;
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+}
+
+.card {
+    border: none;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+}
+
+.card-header {
+    border-radius: 12px 12px 0 0 !important;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add some interactive features
+    const ratingSelect = document.querySelector('select[name="rating"]');
+    const commentTextarea = document.querySelector('textarea[name="comment"]');
+    
+    // Auto-expand textarea as user types
+    commentTextarea.addEventListener('input', function() {
+        this.style.height = 'auto';
+        this.style.height = (this.scrollHeight) + 'px';
+    });
+    
+    // Add visual feedback for rating selection
+    ratingSelect.addEventListener('change', function() {
+        const selectedOption = this.options[this.selectedIndex];
+        if (selectedOption.value) {
+            this.style.borderColor = '#28a745';
+            this.style.background = 'linear-gradient(135deg, #f8fff9, #ffffff)';
+        } else {
+            this.style.borderColor = '#e9ecef';
+            this.style.background = '#ffffff';
+        }
+    });
+});
+</script>
+{% endblock %}

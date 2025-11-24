@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment - TitanX Logistics{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4>💳 Complete Payment</h4>
+            </div>
+            <div class="card-body">
+                <!-- Shipment Details -->
+                <div class="payment-summary" style="background: var(--light); padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem;">
+                    <h5>📦 Shipment Details</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Tracking ID:</strong> {{ shipment.tracking_id }}</p>
+                            <p><strong>Product:</strong> {{ shipment.product_name }}</p>
+                            <p><strong>Quantity:</strong> {{ shipment.quantity }} items</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>From:</strong> {{ shipment.pickup_location }}</p>
+                            <p><strong>To:</strong> {{ shipment.delivery_location }}</p>
+                            <p><strong>Driver:</strong> {{ shipment.driver.name }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Amount -->
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <h3 style="color: var(--primary);">Total Amount: ₹{{ amount }}</h3>
+                </div>
+
+                <!-- Payment Methods -->
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label><strong>💳 Select Payment Method</strong></label>
+                        <select name="payment_method" class="form-control" required>
+                            <option value="">Choose payment method...</option>
+                            <option value="netbanking">🏦 Net Banking</option>
+                            <option value="upi">📱 UPI Payment</option>
+                            <option value="cod">💰 Cash on Delivery</option>
+                        </select>
+                    </div>
+
+                    <!-- Payment Method Details -->
+                    <div id="payment-details" style="margin-top: 1rem;">
+                        <!-- Dynamic content based on payment method -->
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            💳 Complete Payment
+                        </button>
+                        <a href="{% url 'dashboard' %}" class="btn btn-secondary btn-lg">
+                            ← Back to Dashboard
+                        </a>
+                    </div>
+                </form>
+
+                <!-- Payment Security -->
+                <div style="margin-top: 2rem; text-align: center; color: var(--gray);">
+                    <small>🔒 Your payment is secure and encrypted</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const paymentMethod = document.querySelector('select[name="payment_method"]');
+    const paymentDetails = document.getElementById('payment-details');
+    
+    paymentMethod.addEventListener('change', function() {
+        const method = this.value;
+        let html = '';
+        
+        switch(method) {
+            case 'netbanking':
+                html = `
+                    <div style="background: var(--light); padding: 1rem; border-radius: 5px;">
+                        <p><strong>🏦 Net Banking</strong></p>
+                        <p>You will be redirected to your bank's secure payment gateway</p>
+                        <div class="form-group">
+                            <label>Select Bank:</label>
+                            <select class="form-control">
+                                <option>State Bank of India</option>
+                                <option>HDFC Bank</option>
+                                <option>ICICI Bank</option>
+                                <option>Axis Bank</option>
+                            </select>
+                        </div>
+                    </div>
+                `;
+                break;
+                
+            case 'upi':
+                html = `
+                    <div style="background: var(--light); padding: 1rem; border-radius: 5px;">
+                        <p><strong>📱 UPI Payment</strong></p>
+                        <p>Enter your UPI ID to complete payment</p>
+                        <div class="form-group">
+                            <label>UPI ID:</label>
+                            <input type="text" class="form-control" placeholder="yourname@upi">
+                        </div>
+                    </div>
+                `;
+                break;
+                
+            case 'cod':
+                html = `
+                    <div style="background: var(--light); padding: 1rem; border-radius: 5px;">
+                        <p><strong>💰 Cash on Delivery</strong></p>
+                        <p>Pay ₹{{ amount }} when your shipment is delivered</p>
+                        <p style="color: var(--warning);"><small>Note: A small convenience fee may apply</small></p>
+                    </div>
+                `;
+                break;
+                
+            default:
+                html = '';
+        }
+        
+        paymentDetails.innerHTML = html;
+    });
+});
+</script>
+
+<style>
+:root {
+    --primary: #667eea;
+    --secondary: #764ba2;
+    --success: #28a745;
+    --warning: #ffc107;
+    --danger: #dc3545;
+    --light: #f8f9fa;
+    --dark: #343a40;
+    --gray: #6c757d;
+}
+
+.badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.badge-pending { background-color: var(--warning); color: white; }
+.badge-accepted { background-color: var(--info); color: white; }
+.badge-in-transit { background-color: var(--primary); color: white; }
+.badge-delivered { background-color: var(--success); color: white; }
+</style>
+{% endblock %}

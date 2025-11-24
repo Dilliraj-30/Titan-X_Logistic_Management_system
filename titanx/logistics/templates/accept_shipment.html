@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}Accept Shipment - TitanX Logistics{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div class="card">
+            <div class="card-header text-center">
+                <h2>✅ Accept Shipment</h2>
+                <p class="mb-0">Review and assign driver for shipment</p>
+            </div>
+            <div class="card-body">
+                <!-- Shipment Details -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4>📦 Shipment Details</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-6">
+                                <p><strong>Tracking ID:</strong> {{ shipment.tracking_id }}</p>
+                                <p><strong>Customer:</strong> {{ shipment.customer.username }}</p>
+                                <p><strong>Product:</strong> {{ shipment.product_name }}</p>
+                            </div>
+                            <div class="col-6">
+                                <p><strong>From:</strong> {{ shipment.pickup_location }}</p>
+                                <p><strong>To:</strong> {{ shipment.delivery_location }}</p>
+                                <p><strong>Quantity:</strong> {{ shipment.quantity }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Driver Assignment Form -->
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="card">
+                        <div class="card-header">
+                            <h4>🚛 Assign Driver</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label class="form-label">Select Available Driver</label>
+                                <select name="driver" class="form-control" required>
+                                    <option value="">Choose a driver...</option>
+                                    {% for driver in drivers %}
+                                    <option value="{{ driver.id }}">
+                                        {{ driver.name }} - {{ driver.location }} 
+                                        {% if driver.is_available %}(Available){% else %}(Busy){% endif %}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                                {% if not drivers %}
+                                <div style="color: var(--danger); margin-top: 0.5rem;">
+                                    ⚠️ No available drivers in {{ shipment.pickup_location }}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div style="display: flex; gap: 1rem;">
+                                <button type="submit" class="btn btn-success" {% if not drivers %}disabled{% endif %}>
+                                    ✅ Accept & Assign
+                                </button>
+                                <a href="{% url 'admin_dashboard' %}" class="btn btn-primary">
+                                    ↩️ Back to Dashboard
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

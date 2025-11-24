@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}   <!-- ✅ Add this line -->
+
+{% block title %}New Shipment - TitanX Logistics{% endblock %}
+
+{% block content %}
+<style>
+body {
+    position: relative;
+    min-height: 100vh;
+    overflow-y: auto;
+}
+
+/* ✅ Background image + blur effect */
+body::before {
+    content: "";
+    position: fixed; /* stays fixed while scrolling */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("{% static 'truck/img2.png' %}") no-repeat center center/cover;
+    filter: blur(8px); /* adjust blur intensity */
+    z-index: -1;
+}
+</style>
+
+     <div style="margin-right: 98%; margin:10px;  border-radius: 50px;" class="btn btn-dark">
+  <a href="{%url 'admin_dashboard'%}" style="text-decoration: none; color: white;" title="Go Back">
+    <i class="fa-solid fa-chevron-left"></i>
+  </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-6">
+        <div class="card" style="margin-top:5px; " >
+            <div class="card-header text-center" style="background-color:black;">
+                <h2>📦 Create New Shipment</h2>
+                <p class="mb-0">Fill in the shipment details below</p>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label class="form-label">Pickup Location</label>
+                        <select name="pickup_location" class="form-control" required>
+                            <option value="">Select pickup location</option>
+                            <option value="Chennai">Chennai</option>
+                            <option value="Coimbatore">Coimbatore</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Delivery Location</label>
+                        <select name="delivery_location" class="form-control" required>
+                            <option value="">Select delivery location</option>
+                            <option value="Chennai">Chennai</option>
+                            <option value="Coimbatore">Coimbatore</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Product Name</label>
+                        <input type="text" name="product_name" class="form-control" placeholder="Enter product name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Quantity</label>
+                        <input type="number" name="quantity" class="form-control" placeholder="Enter quantity" min="1" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">🚀 Create Shipment</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

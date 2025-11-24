@@ -1,0 +1,310 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - TitanX Logistics{% endblock %}
+
+{% block extra_css %}
+<style>
+    .team-member {
+        text-align: center;
+        padding: 20px;
+        border-radius: 12px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        background: #fff;
+    }
+
+    .team-member:hover {
+        transform: translateY(-8px);
+        box-shadow:
+            0 10px 20px rgba(0, 0, 0.20, 0.20),
+            0 6px 6px rgba(0, 0, 0, 0.15);
+        background: #f8f9fa; 
+    }
+
+    .team-member:hover img {
+        transform: scale(1.05);
+    }
+
+    .team-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;                 
+    }
+
+    .team-member {
+        flex: 0 0 calc(20% - 20px); 
+        max-width: calc(20% - 20px);
+        text-align: center;
+        padding: 20px;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .team-member img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        transition: transform 0.3s ease;
+        object-fit: cover;
+    }
+
+    .team-member:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+    }
+
+    .team-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px; 
+    }
+
+    .team-member {
+        flex: 1 1 calc(20% - 20px); 
+        max-width: 200px;
+        text-align: center;
+    }
+
+    .team-member img {
+        width: 100%;
+        max-width: 180px;
+        height: auto;
+        border-radius: 50%;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        margin-bottom: 10px;
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+        .team-member {
+            flex: 1 1 100%;
+            max-width: 100%;
+        }
+    }
+
+    /* Tablet */
+    @media (min-width: 601px) and (max-width: 900px) {
+        .team-member {
+            flex: 1 1 calc(50% - 20px);
+        }
+    }
+
+    /* Medium screens */
+    @media (min-width: 901px) and (max-width: 1200px) {
+        .team-member {
+            flex: 1 1 calc(33.33% - 20px);
+        }
+    }
+
+    /* Large screens */
+    @media (min-width: 1201px) {
+        .team-member {  
+            flex: 1 1 calc(20% - 20px);
+        }
+    }
+
+    .about-image {
+        width: 350px;
+        margin-left: 70px;
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+
+    .contact-info h5 {
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+
+    .contact-info p {
+        margin-bottom: 20px;
+    }
+
+.mains{
+    display:flex;
+    align-item:center;
+    justify-content:center;
+}
+
+#classs{
+
+    margin-left:50px;
+    width:600px;
+}
+
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Back Button -->
+<div style="position: fixed; top: 80px; left: 20px; z-index: 1000;" class="btn btn-dark rounded-circle">
+    <a href="{% url 'home' %}" style="text-decoration: none; color: white;" title="Go Back">
+        <i class="fa-solid fa-chevron-left"></i>
+    </a>
+</div>
+
+<main class="mains"  style="margin-top: 80px; margin-bottom: 100px;" class="container py-5">
+  
+    <div class="row mb-5 ">
+          <h1 class="text-center mb-5 animate__animated animate__fadeInDown">About TitanX Logistics</h1>
+        <div id="classs" class="col-lg-6 animate__animated animate__fadeInLeft">
+            <h2 class="mb-4">Our Story</h2>
+            <p class="lead">Founded in 2010, TitanX has grown from a small regional carrier to a global logistics powerhouse. Our mission is to provide fast, reliable, and cost-effective shipping solutions to businesses and individuals worldwide.</p>
+            <p>With a network spanning across major cities and a team of dedicated professionals, we've delivered more than 1 million packages with a 99% on-time delivery rate. Our commitment to excellence and customer satisfaction has made us a trusted name in the logistics industry.</p>
+            
+            </div>
+        </div>
+        <div class="col-lg-6 text-center animate__animated animate__fadeInRight">
+            <img src="{% static 'about/tn.png' %}" 
+                 alt="Our Warehouse">
+        </div>
+    
+</main>
+    <!-- Mission & Vision Section -->
+    <div class="row mb-5">
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <i class="fas fa-bullseye fa-3x text-dark mb-3"></i>
+                    <h4 class="card-title">Our Mission</h4>
+                    <p class="card-text">To revolutionize logistics through innovative technology, exceptional service, and reliable delivery solutions that connect businesses and people across the globe.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <i class="fas fa-eye fa-3x text-dark mb-3"></i>
+                    <h4 class="card-title">Our Vision</h4>
+                    <p class="card-text">To be the world's most trusted logistics partner, setting new standards in delivery speed, reliability, and customer experience.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Team Section -->
+    <h2 class="text-center mb-4">Meet Our Team</h2>
+    <p class="text-center text-muted mb-5">The passionate professionals behind TitanX's success</p>
+    
+    <div class="team-row mb-5">
+        <div class="team-member animate__animated animate__fadeInUp">
+            <img src="{% static 'image/avatar-profil-picture-icon-vector-design-template_393879-5783.jpg' %}" alt="Mukunthan">
+            <h4>MUKUNTHAN</h4>
+            <p class="text-muted">CEO & Founder</p>
+            <small class="text-primary">Strategic Leadership</small>
+        </div>
+        <div class="team-member animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+            <img src="{% static 'image/avatar-profil-picture-icon-vector-design-template_393879-5783.jpg' %}" alt="Dilli Babu">
+            <h4>DILLI BABU</h4>
+            <p class="text-muted">Operations Director</p>
+            <small class="text-primary">Process Excellence</small>
+        </div>
+        <div class="team-member animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+            <img src="{% static 'image/avatar-profil-picture-icon-vector-design-template_393879-5783.jpg' %}" alt="Dilli Raj">
+            <h4>DILLI RAJ</h4>
+            <p class="text-muted">Technology Lead</p>
+            <small class="text-primary">Innovation & Tech</small>
+        </div>
+        <div class="team-member animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
+            <img src="{% static 'image/avatar-profil-picture-icon-vector-design-template_393879-5783.jpg' %}" alt="Meena">
+            <h4>MEENA</h4>
+            <p class="text-muted">Customer Service Manager</p>
+            <small class="text-primary">Client Relations</small>
+        </div>
+        <div class="team-member animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+            <img src="{% static 'image/avatar-profil-picture-icon-vector-design-template_393879-5783.jpg' %}" alt="Kathrina">
+            <h4>KATHRINA</h4>
+            <p class="text-muted">Analytical Support</p>
+            <small class="text-primary">Data & Analytics</small>
+        </div>
+    </div>
+
+    <!-- Values Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">Our Values</h2>
+            <div class="row">
+                <div class="col-md-4 text-center mb-4">
+                    <div class="value-item">
+                        <i class="fas fa-shield-alt fa-2x text-dark mb-3"></i>
+                        <h5>Reliability</h5>
+                        <p class="text-muted">We deliver on our promises, ensuring your shipments reach their destination safely and on time.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <div class="value-item">
+                        <i class="fas fa-rocket fa-2x text-dark mb-3"></i>
+                        <h5>Innovation</h5>
+                        <p class="text-muted">We continuously improve our processes and technology to provide better service.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <div class="value-item">
+                        <i class="fas fa-users fa-2x text-dark mb-3"></i>
+                        <h5>Customer First</h5>
+                        <p class="text-muted">Your satisfaction is our top priority. We listen, adapt, and exceed expectations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="contact-info bg-light p-5 rounded shadow-sm">
+                <h2 class="text-center mb-4">Contact Us</h2>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5><i class="fas fa-map-marker-alt me-2 text-dark"></i>Address</h5>
+                        <p>103 Street, 14 Sector, KKNagar<br>Chennai, Tamil Nadu - 600078</p>
+                        
+                        <h5><i class="fas fa-phone me-2 text-dark"></i>Phone</h5>
+                        <p>+91 (555) 123-4567</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5><i class="fas fa-envelope me-2 text-dark"></i>Email</h5>
+                        <p>titanxlogistics@gmail.com</p>
+                        
+                        <h5><i class="fas fa-clock me-2 text-dark"></i>Business Hours</h5>
+                        <p>Monday - Friday: 9am - 6pm IST<br>Saturday: 10am - 2pm IST</p>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <a href="{% url 'contact' %}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-paper-plane me-2"></i>Send Message
+                    </a>
+                </div>
+            </div> 
+        </div>
+    </div>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Add scroll animations for team members
+    document.addEventListener('DOMContentLoaded', function() {
+        const teamMembers = document.querySelectorAll('.team-member');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.visibility = 'visible';
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        teamMembers.forEach(member => {
+            member.style.visibility = 'hidden';
+            member.style.animationPlayState = 'paused';
+            observer.observe(member);
+        });
+    });
+</script>
+{% endblock %}

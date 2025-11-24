@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% load static %}  <!-- ✅ Important: load static tag -->
+
+{% block title %}Track Shipment - TitanX Logistics{% endblock %}
+
+{% block content %}
+
+<style>
+body {
+    position: relative;
+    min-height: 100vh;
+    overflow-y: auto; 
+}
+
+/* ✅ Background image + blur effect */
+body::before {
+    content: "";
+    position: fixed; /* stays fixed even when scrolling */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("{% static 'truck/img2.png' %}") no-repeat center center/cover;
+    filter: blur(8px); /* adjust blur value */
+    z-index: -1;
+}
+</style>
+
+ <div style="margin-right: 98%; margin:10px;  border-radius: 50px;" class="btn btn-dark">
+  <a href="{%url 'admin_dashboard'%}" style="text-decoration: none; color: white;" title="Go Back">
+    <i class="fa-solid fa-chevron-left"></i>
+  </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div class="card">
+            <div class="card-header text-center">
+                <h2>📍 Track Your Shipment</h2>
+                <p class="mb-0">Enter your tracking ID to get real-time updates</p>
+            </div>
+            <div class="card-body">
+                <form method="POST" class="mb-4">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <input type="text" name="tracking_id" class="form-control" placeholder="Enter Tracking ID (e.g., TRK12345678)" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">🔍 Track Shipment</button>
+                </form>
+
+                {% if shipment_details %}
+                <!-- Shipment Details -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4>📦 Shipment Details</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-6">
+                                <p><strong>Tracking ID:</strong> {{ shipment_details.tracking_id }}</p>
+                                <p><strong>Product:</strong> {{ shipment_details.product_name }}</p>
+                                <p><strong>Quantity:</strong> {{ shipment_details.quantity }}</p>
+                            </div>
+                            <div class="col-6">
+                                <p><strong>From:</strong> {{ shipment_details.pickup_location }}</p>
+                                <p><strong>To:</strong> {{ shipment_details.delivery_location }}</p>
+                                <p><strong>Status:</strong> 
+                                    <span class="badge badge-{{ shipment_details.status|lower }}">
+                                        {{ shipment_details.status }}
+                                    </span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if tracking_info %}
+                <!-- Tracking History -->
+                <div class="card">
+                    <div class="card-header">
+                        <h4>📋 Tracking History</h4>
+                    </div>
+                    <div class="card-body">
+                        {% for track in tracking_info %}
+                        <div style="display: flex; align-items: center; padding: 1rem; border-bottom: 1px solid #e9ecef;">
+                            <div style="margin-right: 1rem;">
+                                <div style="width: 12px; height: 12px; background: var(--primary); border-radius: 50%;"></div>
+                                {% if not forloop.last %}
+                                <div style="width: 2px; height: 40px; background: var(--primary); margin: 2px auto;"></div>
+                                {% endif %}
+                            </div>
+                            <div style="flex: 1;">
+                                <strong>{{ track.status }}</strong>
+                                <div style="color: var(--gray); font-size: 0.9rem;">
+                                    📍 {{ track.location }} • ⏰ {{ track.updated_at|date:"M d, Y H:i" }}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.badge-pending { background-color: var(--warning); color: white; }
+.badge-accepted { background-color: var(--info); color: white; }
+.badge-in-transit { background-color: var(--primary); color: white; }
+.badge-delivered { background-color: var(--success); color: white; }
+.badge-rejected { background-color: var(--danger); color: white; }
+</style>
+
+{% endblock %}

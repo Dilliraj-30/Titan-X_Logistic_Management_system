@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Status - TitanX Logistics{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-6">
+        <div class="card">
+            <div class="card-header text-center">
+                <h2>🔄 Update Shipment Status</h2>
+                <p class="mb-0">Update the delivery progress</p>
+            </div>
+            <div class="card-body">
+                <!-- Shipment Details -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4>📦 Shipment Details</h4>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Tracking ID:</strong> {{ shipment.tracking_id }}</p>
+                        <p><strong>Customer:</strong> {{ shipment.customer.username }}</p>
+                        <p><strong>Product:</strong> {{ shipment.product_name }}</p>
+                        <p><strong>Route:</strong> {{ shipment.pickup_location }} → {{ shipment.delivery_location }}</p>
+                        <p><strong>Current Status:</strong> 
+                            <span class="badge badge-{{ shipment.status|lower }}">
+                                {{ shipment.status }}
+                            </span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Status Update Form -->
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="card">
+                        <div class="card-header">
+                            <h4>📋 Update Status To</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <select name="status" class="form-control" required>
+                                    {% if shipment.status == 'Accepted' %}
+                                        <option value="In Transit">🚚 In Transit - Start Delivery</option>
+                                    {% elif shipment.status == 'In Transit' %}
+                                        <option value="Delivered">✅ Delivered - Mark as Completed</option>
+                                    {% endif %}
+                                </select>
+                            </div>
+                            
+                            <div style="display: flex; gap: 1rem;">
+                                <button type="submit" class="btn btn-success">
+                                    ✅ Update Status
+                                </button>
+                                <a href="{% url 'driver_dashboard' %}" class="btn btn-primary">
+                                    ↩️ Back to Dashboard
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.badge-pending { background-color: var(--warning); color: white; }
+.badge-accepted { background-color: var(--info); color: white; }
+.badge-in-transit { background-color: var(--primary); color: white; }
+.badge-delivered { background-color: var(--success); color: white; }
+.badge-rejected { background-color: var(--danger); color: white; }
+</style>
+{% endblock %}

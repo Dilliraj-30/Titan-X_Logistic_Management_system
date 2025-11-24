@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Fast & Reliable Logistics Services{% endblock %}
+
+<style>
+
+    }
+</style>
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section d-flex align-items-center" style="background: linear-gradient(135deg, #4f5052ff 0%, #4f5052ff 100%); min-height: 80vh;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold text-white animate__animated animate__fadeInLeft">Fast & Reliable Logistics Solutions</h1>
+                <p class="lead text-white my-4 animate__animated animate__fadeInLeft animate__delay-1s">Your trusted partner for seamless shipping and delivery services</p>
+                <div class="animate__animated animate__fadeInUp animate__delay-2s">
+                    <p style="font-family: 'Michroma', sans-serif; color:white; font-size: 40px;" >STRENGTH BEYOND BORDERS</p>
+                </div>
+                {% if not user.is_authenticated %}
+                    <div id="div" class="animate__animated animate__fadeInUp animate__delay-3s mt-4">
+                        <a href="{% url 'register' %}" class="btn btn-dark btn-lg me-3">🚀 Get Started</a>
+                        <a href="{% url 'login' %}" class="btn btn-dark btn-lg">🔑 Login</a>
+                    </div>
+                {% else %}
+                    <div class="animate__animated animate__fadeInUp animate__delay-3s mt-4">
+                        {% if user.is_staff %}
+                            <a href="{% url 'admin_dashboard' %}" class="btn btn-primary btn-lg">📊 Admin Dashboard</a>
+                        {% else %}
+                            {% if user.driver %}
+                                <a href="{% url 'driver_dashboard' %}" class="btn btn-primary btn-lg">🚛 Driver Dashboard</a>
+                            {% else %}
+                                <a href="{% url 'dashboard' %}" class="btn btn-primary btn-lg">📦 My Dashboard</a>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+            <div id="earth-container" class="lead text-white my-4 animate__animated animate__fadeInRight animate__delay-1s">
+                <img src="{% static 'logo/flogo.png' %}" alt="Earth" class="earth">
+                <!-- Multiple zigzag dots -->
+                <div class="zigzag-dot zig1"></div>
+                <div class="zigzag-dot zig2"></div>
+                <div class="zigzag-dot zig3"></div>
+                <div class="zigzag-dot zig4"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Our Services</h2>
+            <p class="text-muted">Comprehensive logistics solutions for all your shipping needs</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card service-card h-100 animate__animated animate__fadeInUp">
+                    <div class="card-body text-center p-4">
+                        <div class="service-icon mb-3">
+                            <i class="fas fa-motorcycle fa-3x"></i>
+                        </div>
+                        <h4 class="card-title">Domestic Delivery</h4>
+                        <p class="card-text">Fast and efficient domestic shipping solutions for time-sensitive deliveries across the globe.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card service-card h-100 animate__animated animate__fadeInUp animate__delay-1s">
+                    <div class="card-body text-center p-4">
+                        <div class="service-icon mb-3">
+                            <i class="fas fa-compass fa-3x"></i>
+                        </div>
+                        <h4 class="card-title">Regional Shipping</h4>
+                        <p class="card-text">Cost-effective Regional shipping for large volume cargo with comprehensive tracking.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card service-card h-100 animate__animated animate__fadeInUp animate__delay-2s">
+                    <div class="card-body text-center p-4">
+                        <div class="service-icon mb-3">
+                            <i class="fas fa-truck fa-3x"></i>
+                        </div>
+                        <h4 class="card-title">Ground Shipping</h4>
+                        <p class="card-text">Reliable road transport services with real-time tracking and flexible delivery options.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3">
+                <div class="stat-item animate__animated animate__zoomIn">
+                    <h2 class="display-4 fw-bold">{{ stats.total_customers|default:"1000" }}+</h2>
+                    <p class="text-muted">Customers</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-item animate__animated animate__zoomIn animate__delay-1s">
+                    <h2 class="display-4 fw-bold">{{ stats.total_shipments|default:"1M" }}+</h2>
+                    <p class="text-muted">Packages Delivered</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-item animate__animated animate__zoomIn animate__delay-2s">
+                    <h2 class="display-4 fw-bold">{{ stats.on_time_rate|default:"99" }}%</h2>
+                    <p class="text-muted">On-Time Delivery</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-item animate__animated animate__zoomIn animate__delay-3s">
+                    <h2 class="display-4 fw-bold">24/7</h2>
+                    <p class="text-muted">Customer Support</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 text-white">
+    <div class="container text-center">
+        <h2 class="mb-4" style="color: black;">Ready to Ship With Us?</h2>
+        <p class="lead mb-4" style="color: black;">Join thousands of satisfied customers who trust us with their logistics needs.</p>
+        {% if not user.is_authenticated %}
+            <a href="{% url 'register' %}" class="btn btn-primary btn-lg">Get Started Today</a>
+        {% else %}
+            <a href="{% url 'new_shipment' %}" class="btn btn-primary btn-lg">Create New Shipment</a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
